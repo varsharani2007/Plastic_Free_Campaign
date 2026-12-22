@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Plastic-Free Campaign</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f5;
+      padding: 30px 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .top-bar h1 {
+      color: #2e7d32;
+      font-size: 1.6rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-csv {
+      background-color: #2e7d32;
+      color: white;
+    }
+
+    .btn-csv:hover {
+      background-color: #1b5e20;
+    }
+
+    .btn-home {
+      background-color: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-home:hover {
+      background-color: #d5d5d5;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      border: 1.5px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    th {
+      background-color: #e8f5e9;
+      color: #1b5e20;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #f9fbf9;
+    }
+
+    .badge {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <h1>🌱 Campaign Registrations</h1>
+        <p style="color: #666; margin-top: 4px;">Total Participants: <span class="badge">{{ registrations|length }}</span></p>
+      </div>
+      <div class="actions">
+        <a href="/download-csv" class="btn btn-csv">⬇ Download CSV</a>
+        <a href="/" class="btn btn-home">← Registration Form</a>
+      </div>
+    </div>
+
+    <input type="text" id="searchInput" class="search-box" onkeyup="filterTable()" placeholder="Search by name, email, phone, or location...">
+
+    <table id="regTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Location</th>
+          <th>Registered At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in registrations %}
+        <tr>
+          <td>{{ row['id'] }}</td>
+          <td>{{ row['full_name'] }}</td>
+          <td>{{ row['email'] }}</td>
+          <td>{{ row['phone'] }}</td>
+          <td>{{ row['location'] }}</td>
+          <td>{{ row['registered_at'] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" style="text-align: center; color: #777;">No registrations found yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function filterTable() {
+      const filter = document.getElementById("searchInput").value.toLowerCase();
+      const rows = document.querySelectorAll("#regTable tbody tr");
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+      });
+    }
+  </script>
+
+</body>
+</html>
